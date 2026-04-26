@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verizon | Frontier Agent Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #CD040B;
+    --red-dark: #9e0208;
+    --red-light: #ff1a24;
+    --black: #0a0a0a;
+    --dark: #1a1a1a;
+    --mid: #2d2d2d;
+    --border: #3a3a3a;
+    --muted: #888;
+    --light: #f5f5f5;
+    --white: #ffffff;
+    --call: #1976d2;
+    --call-bg: #e3f0fb;
+    --chat: #2e7d32;
+    --chat-bg: #e6f4e7;
+    --both: #6d4c41;
+    --both-bg: #f5ede9;
+    --warn: #f57c00;
+    --warn-bg: #fff3e0;
+    --success: #2e7d32;
+    --tip-bg: #fafafa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--black);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--red);
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header-logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+
+  .header-logo span { color: var(--red); }
+
+  .header-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-left: 1px solid var(--border);
+    padding-left: 16px;
+  }
+
+  .channel-toggle {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .channel-toggle label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .toggle-group {
+    display: flex;
+    background: var(--mid);
+    border-radius: 6px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .toggle-btn {
+    padding: 5px 14px;
+    border: none;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+    background: transparent;
+    letter-spacing: 0.5px;
+  }
+
+  .toggle-btn.active-call { background: var(--call); color: white; }
+  .toggle-btn.active-chat { background: var(--chat); color: white; }
+  .toggle-btn.active-both { background: var(--red); color: white; }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--dark);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 32px;
+    gap: 2px;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    padding: 14px 22px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .tab-btn:hover { color: var(--white); }
+
+  .tab-btn.active {
+    color: var(--white);
+    border-bottom-color: var(--red);
+  }
+
+  .tab-icon { margin-right: 7px; font-size: 14px; }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 32px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* PAGE TITLE */
+  .page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+
+  .page-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  /* SECTION */
+  .section {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e8e8e8;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .section-header {
+    padding: 16px 22px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--black);
+  }
+
+  .section-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .badge-red { background: #fde8e8; color: var(--red); }
+  .badge-blue { background: var(--call-bg); color: var(--call); }
+
+  .section-body { padding: 20px 22px; }
+
+  /* CHANNEL PILLS */
+  .channel-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .channel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  .pill-call { background: var(--call-bg); color: var(--call); }
+  .pill-chat { background: var(--chat-bg); color: var(--chat); }
+  .pill-both { background: var(--both-bg); color: var(--both); }
+
+  /* ACTION BLOCKS */
+  .action-block {
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border-left: 4px solid transparent;
+  }
+
+  .action-call {
+    background: var(--call-bg);
+    border-left-color: var(--call);
+  }
+
+  .action-chat {
+    background: var(--chat-bg);
+    border-left-color: var(--chat);
+  }
+
+  .action-both {
+    background: #f9f9f9;
+    border-left-color: var(--border);
+  }
+
+  .action-warn {
+    background: var(--warn-bg);
+    border-left-color: var(--warn);
+  }
+
+  .action-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .label-call { color: var(--call); }
+  .label-chat { color: var(--chat); }
+  .label-both { color: var(--muted); }
+  .label-warn { color: var(--warn); }
+
+  .action-block p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .action-block ul {
+    margin-top: 8px;
+    padding-left: 18px;
+  }
+
+  .action-block li {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #333;
+  }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    counter-increment: step;
+    min-width: 28px;
+    height: 28px;
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* PRICING TABLE */
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .price-table th {
+    background: var(--black);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .price-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+  }
+
+  .price-table tr:last-child td { border-bottom: none; }
+  .price-table tr:nth-child(even) td { background: #fafafa; }
+
+  .price-table .highlight {
+    font-weight: 700;
+    color: var(--success);
+    font-size: 15px;
+  }
+
+  .price-table .speed-label {
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  /* TALKING POINT */
+  .talking-point {
+    background: #fafafa;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    font-style: italic;
+    font-size: 13.5px;
+    color: #444;
+    line-height: 1.7;
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .talking-point::before {
+    content: '"';
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 24px;
+    color: var(--red);
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* ELIGIBILITY CHECKLIST */
+  .check-list { list-style: none; padding: 0; }
+  .check-list li {
+    padding: 8px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 13.5px;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  .check-list li:last-child { border-bottom: none; }
+
+  .check-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 700;
+  }
+
+  .check-yes { background: var(--chat-bg); color: var(--chat); }
+  .check-no { background: #fde8e8; color: var(--red); }
+
+  /* EXCLUSION TAG */
+  .excl-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .excl-tag {
+    background: #fde8e8;
+    color: var(--red);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* CARD */
+  .card {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* NOTE BOX */
+  .note {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .note-icon { font-size: 18px; flex-shrink: 0; }
+  .note-info { background: #e8f4fd; color: #1565c0; }
+  .note-warn { background: var(--warn-bg); color: #e65100; }
+  .note-critical { background: #fde8e8; color: var(--red-dark); }
+
+  .note strong { font-weight: 700; }
+
+  /* STATUS TABLE */
+  .status-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .status-table th {
+    background: #f5f5f5;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    border-bottom: 2px solid #e8e8e8;
+  }
+
+  .status-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+  }
+
+  .status-table tr:last-child td { border-bottom: none; }
+
+  .status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .s-green { background: #e6f4ea; color: #1b5e20; }
+  .s-red { background: #fde8e8; color: var(--red); }
+  .s-blue { background: #e3f0fb; color: #1565c0; }
+  .s-orange { background: var(--warn-bg); color: #e65100; }
+
+  /* QUICK REF */
+  .quick-ref {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .ref-card {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    padding: 16px;
+    border-top: 3px solid var(--red);
+  }
+
+  .ref-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .ref-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .ref-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* HIDDEN CHANNEL LOGIC */
+  body.mode-call .chat-only { display: none !important; }
+  body.mode-chat .call-only { display: none !important; }
+
+  /* SEPARATOR */
+  .sep { height: 1px; background: #f0f0f0; margin: 16px 0; }
+
+  /* INLINE CODE */
+  code {
+    font-family: 'DM Mono', monospace;
+    background: #f0f0f0;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--red-dark);
+  }
+
+  @media (max-width: 768px) {
+    .main { padding: 20px 16px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .nav-tabs { padding: 0 16px; }
+    .header { padding: 0 16px; }
+    .header-subtitle { display: none; }
+  }
+</style>
+</head>
+<body class="mode-both">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo">V<span>|</span>F Agent Guide</div>
+    <div class="header-subtitle">Verizon · Frontier Consumer</div>
+  </div>
+  <div class="channel-toggle">
+    <label>My Channel:</label>
+    <div class="toggle-group">
+      <button class="toggle-btn" onclick="setMode('call')" id="btn-call">📞 Call</button>
+      <button class="toggle-btn active-both" onclick="setMode('both')" id="btn-both">All</button>
+      <button class="toggle-btn" onclick="setMode('chat')" id="btn-chat">💬 Chat</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('overview')" id="tab-overview"><span class="tab-icon">🏠</span>Overview</button>
+  <button class="tab-btn" onclick="showTab('6months')" id="tab-6months"><span class="tab-icon">🎁</span>6 Months On Us</button>
+  <button class="tab-btn" onclick="showTab('mhd')" id="tab-mhd"><span class="tab-icon">📱</span>Mobile &amp; Home Discount</button>
+  <button class="tab-btn" onclick="showTab('forward')" id="tab-forward"><span class="tab-icon">⚡</span>Verizon Forward</button>
+  <button class="tab-btn" onclick="showTab('referral')" id="tab-referral"><span class="tab-icon">🔄</span>VZ Referral Process</button>
+  <button class="tab-btn" onclick="showTab('quickref')" id="tab-quickref"><span class="tab-icon">📋</span>Quick Reference</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ==================== OVERVIEW ==================== -->
+  <div class="tab-panel active" id="panel-overview">
+    <div class="page-title">Welcome to the Verizon Resource Hub</div>
+    <div class="page-desc">Your guide to Frontier + Verizon products, offers, and cross-sell procedures for Consumer agents.</div>
+
+    <div class="note note-info">
+      <span class="note-icon">ℹ️</span>
+      <div><strong>Channel Filter Active:</strong> Use the toggle in the top-right to filter content for your channel — Call or Chat. Some procedures differ between channels.</div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:20px;">
+      <div class="card" style="border-top:3px solid var(--red);">
+        <div class="card-icon">🎁</div>
+        <div class="card-title">6 Months On Us</div>
+        <div class="card-desc">6-month promotional Fiber Internet offer for eligible new customers with qualifying Verizon Mobile. 200M, 500M, and 1 Gig may reach $0 during the promo; higher speeds are reduced, not free. Last day of sale: <strong>April 22, 2026</strong>.</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--call);">
+        <div class="card-icon">📱</div>
+        <div class="card-title">Mobile &amp; Home Discount</div>
+        <div class="card-desc">Save $15/mo by linking Verizon Mobile + Frontier Fiber accounts. Available to all eligible residential customers.</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--chat);">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Verizon Forward</div>
+        <div class="card-desc">Low-income assistance program offering up to $30/mo discount on eligible Fiber Internet after customer qualification and validation. Launched April 15, 2026 (excl. NY &amp; CA).</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Channel Legend</div>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div>
+            <div class="action-block action-call">
+              <div class="action-label label-call">📞 Call Agents Only</div>
+              <p>Actions highlighted in blue apply to <strong>phone agents only</strong>. This includes warm transfers, cold transfers, and voice-specific escalation paths.</p>
+            </div>
+            <div class="action-block action-chat">
+              <div class="action-label label-chat">💬 Chat Agents Only</div>
+              <p>Actions highlighted in green apply to <strong>chat agents only</strong>. Chat cannot perform warm/cold transfers — use link sharing and documented handoff notes instead.</p>
+            </div>
+          </div>
+          <div>
+            <div class="action-block action-both">
+              <div class="action-label label-both">⚡ All Channels</div>
+              <p>Steps with no color border apply to <strong>both call and chat agents</strong>.</p>
+            </div>
+            <div class="action-block action-warn">
+              <div class="action-label label-warn">⚠️ Important Notes</div>
+              <p>Orange blocks call out critical exceptions, exclusions, or system warnings that agents must be aware of before proceeding.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">Core Channel Guardrails</div></div>
+      <div class="section-body">
+        <div class="action-block action-both">
+          <div class="action-label label-both">⚡ All Channels</div>
+          <ul>
+            <li>Use Verizon offers after understanding the customer’s reason for contact, unless the offer is directly part of the solution.</li>
+            <li>Verify eligibility before positioning discounts, credits, or promotional pricing.</li>
+            <li>Do not promise immediate billing changes when enrollment, linking, or validation is still pending.</li>
+            <li>If the customer declines the referral/link/number/email, document the interest and that the referral did not proceed.</li>
+          </ul>
+        </div>
+        <div class="action-block action-call call-only">
+          <div class="action-label label-call">📞 Call Agents</div>
+          <p>Use warm-transfer paths only when the process supports it and the customer agrees.</p>
+        </div>
+        <div class="action-block action-chat chat-only">
+          <div class="action-label label-chat">💬 Chat Agents</div>
+          <p>No warm or cold transfers. Use Referral Hub when applicable, send approved links, provide the correct phone number, and document the referral outcome.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">FAQ — Frontier is Now Part of Verizon</div>
+      </div>
+      <div class="section-body">
+        <div class="talking-point">Frontier is now part of the Verizon family and its exciting news! Your home services are not changing; you'll enjoy the same reliability, quality, and support you depend on every day. The best part is that now you will have even more ways to save!</div>
+        <div class="talking-point">If you're a Verizon mobile customer, you can unlock awesome savings with the Mobile + Home Discount. If you are not a Verizon mobile customer, now is a great time to make the switch and unlock additional savings.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6 MONTHS ON US ==================== -->
+  <div class="tab-panel" id="panel-6months">
+    <div class="page-title">6 Months On Us — Fiber Internet Offer</div>
+    <div class="page-desc">Eligible new Frontier Fiber customers with qualifying Verizon Mobile may receive a 6-month promotional discount. 200M, 500M, and 1 Gig can reach $0 during the promo; 2G, 5G, and 7G are reduced-rate offers, not free. <strong>Last day of sale: April 22, 2026.</strong></div>
+
+    <div class="note note-warn">
+      <span class="note-icon">⚠️</span>
+      <div><strong>This offer will NOT appear in the ordering system.</strong> Always confirm eligibility before proceeding. The M&amp;H discount and offer credit apply within 1–2 billing cycles after accounts are enrolled. Do not stack with other discounts, income programs, save offers, or promotions unless the source specifically confirms it is allowed.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Offer Pricing</div>
+        <span class="section-badge badge-red">New Customers Only</span>
+      </div>
+      <div class="section-body">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Speed</th>
+              <th>Base Rate</th>
+              <th>Auto Pay Credit</th>
+              <th>M&amp;H Discount</th>
+              <th>6-Month Promo</th>
+              <th>Offer Rate (Months 1–6)</th>
+              <th>Rate After (Mo. 7+)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="speed-label">200M</td><td>$39.99</td><td>–$10</td><td>–$15</td><td>–$14.99</td><td class="highlight">$0</td><td>$14.99</td></tr>
+            <tr><td class="speed-label">500M</td><td>$39.99</td><td>–$10</td><td>–$15</td><td>–$14.99</td><td class="highlight">$0</td><td>$14.99</td></tr>
+            <tr><td class="speed-label">1 Gig</td><td>$59.99</td><td>–$10</td><td>–$15</td><td>–$34.99</td><td class="highlight">$0</td><td>$34.99</td></tr>
+            <tr><td class="speed-label">2 Gig</td><td>$74.99</td><td>–$10</td><td>–$15</td><td>–$34.99</td><td class="highlight">$15</td><td>$49.99</td></tr>
+            <tr><td class="speed-label">5 Gig</td><td>$99.99</td><td>–$10</td><td>–$15</td><td>–$34.99</td><td class="highlight">$40</td><td>$74.99</td></tr>
+            <tr><td class="speed-label">7 Gig</td><td>$119.99</td><td>–$10</td><td>–$15</td><td>–$34.99</td><td class="highlight">$60</td><td>$94.99</td></tr>
+          </tbody>
+        </table>
+        <div class="note note-info" style="margin-top:14px;">
+          <span class="note-icon">ℹ️</span>
+          <div>Pricing assumes $10 Auto Pay ACH/Debit credit and $15 M&amp;H discount are active. Prices after Month 6 assume these credits continue to apply.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="section">
+        <div class="section-header"><div class="section-title">✅ Eligibility Requirements</div></div>
+        <div class="section-body">
+          <ul class="check-list">
+            <li><span class="check-icon check-yes">✓</span>New to Frontier Fiber (Acquisition, Copper-to-Fiber, or Voice Only adding Fiber)</li>
+            <li><span class="check-icon check-yes">✓</span>Active Verizon Mobile postpaid account (must have or add within 60 days of installation)</li>
+            <li><span class="check-icon check-yes">✓</span>Enroll Verizon Mobile + Frontier Fiber accounts within 60 days of installation</li>
+            <li><span class="check-icon check-no">✗</span>Verizon prepaid/Value Brand plans do NOT qualify</li>
+          </ul>
+          <div class="note note-info" style="margin-top:12px;">
+            <span class="note-icon">📡</span>
+            <div><strong>Verizon Fixed Wireless Customers:</strong> Can disconnect Verizon 5G Home Internet, subscribe to Frontier Fiber, and qualify if they enroll in the M&amp;H program.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><div class="section-title">🚫 Exclusions &amp; Important Details</div></div>
+        <div class="section-body">
+          <ul class="check-list">
+            <li><span class="check-icon check-no">✗</span>Credits end if customer disconnects Internet before 6-month period ends</li>
+            <li><span class="check-icon check-no">✗</span>Downgrading before 6 months ends = lose promotional credit</li>
+            <li><span class="check-icon check-no">✗</span>Vacation service during promo period = remaining credits will not apply</li>
+            <li><span class="check-icon check-yes">✓</span>Upgrading speed during promo keeps offer (credit adjusts to new speed; clock does NOT restart)</li>
+            <li><span class="check-icon check-no">✗</span>Early Termination Fee: $100 (based on Expert Tech Install). Exception: 2 Gig has no ETF.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">💬 Suggested Talking Points</div></div>
+      <div class="section-body">
+        <div class="talking-point">As a Verizon mobile customer, you're eligible for something really special — 6 months of Fiber Internet completely free. All you need to do is link your accounts, and we'll take care of the rest.</div>
+        <div class="talking-point">Starting with 200M or 500M? For the first 6 months, your internet is $0 a month. After that it's only $14.99 — that's one of the best deals we offer.</div>
+        <div class="note note-info">
+          <span class="note-icon">💡</span>
+          <div><strong>Day 1 Note:</strong> Frontier will not have immediate access to the customer's mobile status after sale is finalized. Ask: <strong>"Who is your current wireless provider?"</strong> to confirm Verizon Mobile status.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">🔀 Agent Action Steps</div></div>
+      <div class="section-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Confirm Eligibility</div>
+              <div class="step-desc">Verify customer is new to Frontier Fiber AND has (or will get within 60 days) a Verizon postpaid mobile account.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Place the Order Normally</div>
+              <div class="step-desc">This offer does NOT appear in the ordering system. Place the standard Fiber order as usual.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Send M&amp;H Enrollment Link</div>
+              <div class="step-desc">Send the Mobile &amp; Home Discount enrollment link via Hub Add Tasks &gt; Inquire &gt; FAQ Repository &gt; Mobile &amp; Home Discount. Accounts must be linked for the promo to apply.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Inform of Timeline</div>
+              <div class="step-desc">M&amp;H discount and offer credit apply within 1–2 billing cycles after accounts are enrolled. They will not appear on the first bill.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-block action-call call-only" style="margin-top:8px;">
+          <div class="action-label label-call">📞 Call Agents Only</div>
+          <p>Offer a warm transfer to Verizon if the customer is interested in adding Verizon Mobile service. Use the Verizon Referral Hub to document the referral before transferring.</p>
+        </div>
+        <div class="action-block action-chat chat-only">
+          <div class="action-label label-chat">💬 Chat Agents Only</div>
+          <p>Cannot perform warm or cold transfers. Instead, share the enrollment link or appropriate Verizon contact number, complete/document the Referral Hub when the customer agrees, and advise the customer to call Verizon directly if they need to add mobile service: <strong>(800) 256-4646</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== M&H DISCOUNT ==================== -->
+  <div class="tab-panel" id="panel-mhd">
+    <div class="page-title">Mobile &amp; Home Discount</div>
+    <div class="page-desc">Save $15/month by linking Verizon Mobile and Frontier Fiber Internet accounts. Discount remains active as long as eligibility requirements are met.</div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="section">
+        <div class="section-header"><div class="section-title">✅ Eligibility Requirements</div></div>
+        <div class="section-body">
+          <ul class="check-list">
+            <li><span class="check-icon check-yes">✓</span>Active Frontier Fiber Internet plan (#PLVL, $39.99+ MRC)</li>
+            <li><span class="check-icon check-yes">✓</span>Verizon Mobile — Postpaid OR Prepaid (see prepaid list)</li>
+            <li><span class="check-icon check-yes">✓</span>Accounts must be linked by the customer</li>
+            <li><span class="check-icon check-yes">✓</span>Both Fiber and Mobile must be ACTIVE before linking</li>
+          </ul>
+          <div class="note note-info" style="margin-top:10px;">
+            <span class="note-icon">ℹ️</span>
+            <div>Account names/addresses don't need to match. One Verizon Mobile account can only be linked to ONE Frontier Fiber account at a time.</div>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:10px; font-weight:600;">VERIZON VALUE/PREPAID BRANDS THAT QUALIFY:</p>
+          <div class="excl-list" style="margin-top:6px;">
+            <span class="excl-tag" style="background:#e6f4e7;color:var(--chat);">Total Wireless</span>
+            <span class="excl-tag" style="background:#e6f4e7;color:var(--chat);">Straight Talk</span>
+            <span class="excl-tag" style="background:#e6f4e7;color:var(--chat);">TracFone</span>
+            <span class="excl-tag" style="background:#e6f4e7;color:var(--chat);">Walmart Family Mobile</span>
+            <span class="excl-tag" style="background:#e6f4e7;color:var(--chat);">Simple Mobile</span>
+            <span class="excl-tag" style="background:#e6f4e7;color:var(--chat);">Verizon Prepaid</span>
+            <span class="excl-tag" style="background:#e6f4e7;color:var(--chat);">Visible</span>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><div class="section-title">🚫 Exclusions (NOT Eligible)</div></div>
+        <div class="section-body">
+          <div class="excl-list">
+            <span class="excl-tag">Copper customers</span>
+            <span class="excl-tag">Grandfathered Fiber plans (not #PLVL)</span>
+            <span class="excl-tag">HOA/Bulk accounts</span>
+            <span class="excl-tag">CLEC/Wholesale</span>
+            <span class="excl-tag">Verizon Business Mobile</span>
+            <span class="excl-tag">Voice Connect (VZ product)</span>
+            <span class="excl-tag">Employees (Frontier &amp; Verizon)</span>
+            <span class="excl-tag">Fiber MRC below $39.99</span>
+            <span class="excl-tag">Lifeline discounts</span>
+            <span class="excl-tag">Accounts w/ S&amp;Es COV19/#DIXI</span>
+            <span class="excl-tag">Not Sales Worthy</span>
+          </div>
+          <div class="note note-warn" style="margin-top:14px;">
+            <span class="note-icon">⚠️</span>
+            <div>Customers with a temporary MRC below $20 (Vacation, Suspension) will show as linked, but the discount won't apply until MRC exceeds $20. The Day 1 – 6 Months On Us offer is an exception to this rule.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">📊 Hub Eligibility Status Guide</div></div>
+      <div class="section-body">
+        <table class="status-table">
+          <thead>
+            <tr><th>Status Displayed</th><th>What It Means</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="status-badge s-red">No Status Displayed</span></td>
+              <td>Not eligible. Customer does not meet requirements.</td>
+              <td>Use eligibility/exclusion rules to determine next steps. Confirm if customer has Verizon Mobile.</td>
+            </tr>
+            <tr>
+              <td><span class="status-badge s-orange">Offer Mobile</span></td>
+              <td>Frontier account status shows <strong>Offer Mobile</strong>. This usually means the discount is not active yet, but do not assume the customer is fully ineligible without probing.</td>
+              <td>Probe first: does the customer already have Verizon, did they try linking, did they receive an email/SMS, and what error appeared? If still not linked or customer wants mobile, complete Sales Referral Hub form, then warm transfer to Verizon (Call) or provide Verizon contact info/link (Chat).</td>
+            </tr>
+            <tr>
+              <td><span class="status-badge s-blue">FTR Ineligible | VZ Qualified</span></td>
+              <td>Linked. Frontier account NOT eligible. Verizon Mobile IS eligible.</td>
+              <td>Review eligibility/exclusion rules. Discount auto-applies when both accounts become eligible.</td>
+            </tr>
+            <tr>
+              <td><span class="status-badge s-blue">FTR Qualified | VZ Ineligible</span></td>
+              <td>Linked. Frontier IS eligible. Verizon Mobile NOT eligible.</td>
+              <td>Transfer to Verizon to review mobile eligibility (Call) or provide Verizon contact (Chat).</td>
+            </tr>
+            <tr>
+              <td><span class="status-badge s-blue">FTR Ineligible | VZ Ineligible</span></td>
+              <td>Linked. Neither account is eligible.</td>
+              <td>Check Frontier eligibility first, then transfer to Verizon for mobile side.</td>
+            </tr>
+            <tr>
+              <td><span class="status-badge s-green">FTR Qualified | VZ Qualified</span></td>
+              <td>Linked. Both accounts eligible.</td>
+              <td>Discount will appear on next bill. Do not issue manual credits.</td>
+            </tr>
+            <tr>
+              <td><span class="status-badge s-green">Discount Applied</span></td>
+              <td>Discount is active and applied.</td>
+              <td>Remind customer it takes 1–2 billing cycles to appear. No manual credit needed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">🔗 How Customers Link Their Accounts</div></div>
+      <div class="section-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Customer receives enrollment email/SMS</div>
+              <div class="step-desc">Verizon sends email or SMS after Fiber is installed. Primary email must be verified and active for 30+ days on account.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Customer clicks enrollment link</div>
+              <div class="step-desc">Link goes to Frontier Fiber + Verizon Mobile combine page. Customer can also enroll via MyFrontier App or Verizon Mobile App.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Verify Verizon Mobile plan</div>
+              <div class="step-desc">Customer selects Standard Monthly (Postpaid) or Prepaid plan type, enters mobile number and billing ZIP, receives one-time PIN.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Verify Frontier Fiber account</div>
+              <div class="step-desc">Customer enters email or phone number tied to their Frontier account, receives verification code.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Click Enroll &amp; Confirmation</div>
+              <div class="step-desc">Customer clicks ENROLL. Confirmation screen appears. Discount applies within 1–2 billing cycles. Hub status updates within 24 hours.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">💬 Agent Actions by Channel</div></div>
+      <div class="section-body">
+        <div class="action-block action-both">
+          <div class="action-label label-both">⚡ All Channels — Send Enrollment Link</div>
+          <p>Go to Hub &gt; Add Task &gt; Inquire &gt; FAQ Repository &gt; <strong>VZ Residential Mobile &amp; Home Discount</strong> to send enrollment link via email or SMS to the customer.</p>
+        </div>
+        <div class="action-block action-both">
+          <div class="action-label label-both">⚡ All Channels — Talking Point (Non-Verizon Customer)</div>
+          <div class="talking-point" style="margin:0; padding-left:24px; font-size:13px;">Verizon has some exciting plans, and when you link to your Frontier Fiber account, you may be eligible for additional discounts and offers. Would you like to chat about Verizon mobile plans?</div>
+        </div>
+        <div class="action-block action-call call-only">
+          <div class="action-label label-call">📞 Call Agents — Warm Transfer for "Offer Mobile" Status</div>
+          <p>If customer status shows "Offer Mobile," probe first to confirm whether they already have Verizon, attempted linking, received confirmation, or saw an error. If they are interested in Verizon Mobile or still need help moving forward, complete the Sales Referral Hub form, then warm transfer to Verizon.</p>
+        </div>
+        <div class="action-block action-chat chat-only">
+          <div class="action-label label-chat">💬 Chat Agents — No Transfers</div>
+          <p>Chat cannot perform warm transfers. For "Offer Mobile" status, probe first to confirm whether they already have Verizon, attempted linking, received confirmation, or saw an error. Then complete the Sales Referral Hub form when the customer agrees, provide Verizon's contact number: <strong>Mobile Sales (800) 256-4646</strong>, send the enrollment link when appropriate, and document the referral.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VERIZON FORWARD ==================== -->
+  <div class="tab-panel" id="panel-forward">
+    <div class="page-title">Verizon Forward</div>
+    <div class="page-desc">Low-income assistance: up to $30/month discount on eligible Frontier Fiber Internet plans. Launched April 15, 2026 (all states except NY and CA).</div>
+
+    <div class="note note-warn">
+      <span class="note-icon">⚠️</span>
+      <div><strong>Verizon Forward discount is NOT applied during order placement.</strong> Customer must have fiber installed BEFORE the discount can be applied. Enrollment is completed by the customer online.</div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="section">
+        <div class="section-header"><div class="section-title">✅ Who Is Eligible?</div></div>
+        <div class="section-body">
+          <p style="font-size:13px;color:#555;margin-bottom:10px;">Residential Fiber Internet Plan (15/5, 30/5, 200M, 500M, 1G, 2G, 5G, 7G) <strong>AND</strong> one of the following:</p>
+          <ul class="check-list">
+            <li><span class="check-icon check-yes">✓</span>Federal Lifeline</li>
+            <li><span class="check-icon check-yes">✓</span>SNAP, Medicaid, or other qualifying programs</li>
+            <li><span class="check-icon check-yes">✓</span>Special Supplemental Nutrition Program for Women, Infants &amp; Children (WIC)</li>
+            <li><span class="check-icon check-yes">✓</span>Income at or below 200% of Federal Poverty Guidelines</li>
+            <li><span class="check-icon check-yes">✓</span>Federal Pell Grant (within one year of application)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><div class="section-title">🚫 Exclusions</div></div>
+        <div class="section-body">
+          <div class="excl-list">
+            <span class="excl-tag">California (later phase)</span>
+            <span class="excl-tag">New York (later phase)</span>
+            <span class="excl-tag">Copper customers</span>
+            <span class="excl-tag">Employees</span>
+            <span class="excl-tag">Bulk MDU customers</span>
+            <span class="excl-tag">Discount during order placement</span>
+          </div>
+          <div class="note note-info" style="margin-top:12px;">
+            <span class="note-icon">ℹ️</span>
+            <div>Auto pay credit is NOT available with Lifeline per established procedures. Customer application name must match their account name.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">📋 Enrollment Process Overview</div></div>
+      <div class="section-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Customer visits Verizon Forward site</div>
+              <div class="step-desc">Go to the Verizon Forward page, click <strong>Check Availability</strong>, and enter service address to verify Fiber is available.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Enter Personal Information</div>
+              <div class="step-desc">Legal name (must match account), last 4 SSN, date of birth, email, phone. Important: name must match the account name.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Select Qualifying Program</div>
+              <div class="step-desc">Check applicable assistance programs (Medicaid, SNAP, SSI, WIC, etc.) or apply via income (at/below 200% Federal Poverty Guidelines).</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">E-Sign and Submit</div>
+              <div class="step-desc">Customer acknowledges terms and clicks "I agree and E-sign." National Verifier reviews eligibility. Enrollment number is provided.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Customer Contacts Frontier with Enrollment Number</div>
+              <div class="step-desc">Once approved, customer calls or chats with Frontier and provides their <strong>Verizon Forward Enrollment Number</strong> to apply the discount.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Agent Validates via iHELP</div>
+              <div class="step-desc">Agent uses <strong>iHELP chat</strong> to validate the Verizon Forward enrollment eligibility before applying discount. All agents have access.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">🗣️ Talking Points</div></div>
+      <div class="section-body">
+        <p style="font-size:13px;font-weight:600;margin-bottom:10px;">Customer: "When will I see the Verizon Forward discount on my bill?"</p>
+        <div class="talking-point">After your eligibility is confirmed and you've added your enrollment ID to your existing services, the Verizon Forward discount will appear within 1–2 billing cycles as a credit of up to $30/mo. If you are a new Frontier customer, your internet must be installed and billing started first, before we can apply your discount.</div>
+        <p style="font-size:13px;font-weight:600;margin:14px 0 10px;">Customer: "Are there any discount programs available? My service feels too expensive."</p>
+        <div class="talking-point">We understand, and we want to make sure you're getting every saving available to you. Verizon Forward is a program that provides reduced-cost internet to qualifying households — up to $30 a month off your bill. If you or someone in your household participates in programs like Medicaid, SNAP, or WIC, you may be eligible. It only takes a few minutes to check online, and I can send you the link right now.</div>
+      </div>
+    </div>
+
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">📊 Verizon Forward Status Handling</div></div>
+      <div class="section-body">
+        <table class="status-table">
+          <thead><tr><th>Status</th><th>What It Means</th><th>Agent Action</th></tr></thead>
+          <tbody>
+            <tr><td><span class="status-badge s-orange">Pending</span></td><td>Application or National Verifier review is still in progress.</td><td>Set expectation that the customer must complete/await review before the discount can be applied.</td></tr>
+            <tr><td><span class="status-badge s-green">Enrolled / Qualified</span></td><td>Customer meets Verizon Forward requirements.</td><td>Validate through iHELP and follow the system process. Do not manually add VZFWD/VZF.</td></tr>
+            <tr><td><span class="status-badge s-red">Rejected / Unqualified</span></td><td>Customer does not currently meet program requirements or additional action is needed.</td><td>Provide the Verizon Forward/National Verifier direction shown by iHELP. Do not promise the discount.</td></tr>
+            <tr><td><span class="status-badge s-blue">Already Active</span></td><td>Enrollment is already active on an existing account.</td><td>Explain that no further action is required unless the customer needs to manage or review the enrollment.</td></tr>
+            <tr><td><span class="status-badge s-red">De-enrolled</span></td><td>Benefit was cancelled, removed, or no longer active.</td><td>Advise customer to reapply or follow the iHELP-directed path before discount can apply again.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">🔀 Agent Actions by Channel</div></div>
+      <div class="section-body">
+        <div class="action-block action-both">
+          <div class="action-label label-both">⚡ All Channels — Send Verizon Forward Link</div>
+          <p>Hub &gt; Add Task &gt; <strong>Low Income Programs / Verizon Forward</strong> to send the enrollment link via email or text to the customer.</p>
+        </div>
+        <div class="action-block action-both">
+          <div class="action-label label-both">⚡ All Channels — Apply Discount (Existing/Eligible Customer)</div>
+          <p>When customer provides enrollment number and Fiber is active, use iHELP to validate enrollment status. If qualified, follow the system process for Verizon Forward. Codes may display as S&amp;E <code>VZFWD</code> and charge code <code>VZF</code>, but these are system-applied — do NOT manually add.</p>
+        </div>
+        <div class="action-block action-call call-only">
+          <div class="action-label label-call">📞 Call Agents — Channel Routing</div>
+          <ul>
+            <li>Applied/Qualified → Transfer to agent</li>
+            <li>Existing customer → Transfer to Account Services</li>
+            <li>New Acquisition → Transfer to Sales</li>
+            <li>Acquisition Pending order → Transfer to Account Services</li>
+          </ul>
+        </div>
+        <div class="action-block action-chat chat-only">
+          <div class="action-label label-chat">💬 Chat Agents — No Transfers</div>
+          <p>Send the Verizon Forward enrollment link and note the interaction. If the customer needs sales or account services support, provide the appropriate phone number or self-service path and document the chat session. Chat does not perform warm/cold transfers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== REFERRAL PROCESS ==================== -->
+  <div class="tab-panel" id="panel-referral">
+    <div class="page-title">Verizon Sales Referral Process</div>
+    <div class="page-desc">The Referral Hub is a centralized tool for submitting and tracking Verizon referrals. Use it anytime you guide a customer toward a Verizon product and they agree to move forward. Channel handling differs: calls may transfer; chat must refer, link, or provide the correct number.</div>
+
+    <div class="note note-warn">
+      <span class="note-icon">⚠️</span>
+      <div><strong>A referral does not warrant commission.</strong> The sale must be secured and completed by Verizon. Call agents should warm-transfer when possible. Chat agents do not warm/cold transfer; use Referral Hub, links, customer consent, and the appropriate Verizon number instead.</div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="section">
+        <div class="section-header"><div class="section-title">📦 Available Verizon Services</div></div>
+        <div class="section-body">
+          <ul class="check-list">
+            <li><span class="check-icon check-yes">✓</span><div><strong>Verizon FiOS</strong> — 100% fiber-optic internet. Offered when customer is outside Frontier area and address qualifies.</div></li>
+            <li><span class="check-icon check-yes">✓</span><div><strong>Verizon Mobile</strong> — Nationwide wireless. Can be offered to any consumer or commercial customer.</div></li>
+            <li><span class="check-icon check-yes">✓</span><div><strong>Fixed Wireless Access (FWA)</strong> — 5G Home/Business Internet. Offered by Sales when customer is outside Frontier area and within VZ FWA footprint.</div></li>
+          </ul>
+          <div class="note note-info" style="margin-top:12px;">
+            <span class="note-icon">📋</span>
+            <div><strong>Account Services/TSO:</strong> Will NOT sell FWA — follow existing Loyalty transfer processes.</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><div class="section-title">📍 Referral Hub Access Points</div></div>
+        <div class="section-body">
+          <ul class="check-list">
+            <li><span class="check-icon check-yes">✓</span><div><strong>Partner Portal</strong> — Order Confirmation page (Verizon Referral button) and Serviceability Check screen</div></li>
+            <li><span class="check-icon check-yes">✓</span><div><strong>Hub</strong> — Customer 360 page, Mobile block. Also via App List &gt; Referral Portal</div></li>
+            <li><span class="check-icon check-no">✗</span><div><strong>DPI</strong> — No direct link. Use Partner Portal instead.</div></li>
+            <li><span class="check-icon check-no">✗</span><div><strong>Face-to-Face</strong> — Does NOT qualify for compensation</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">📝 Referral Form Steps</div></div>
+      <div class="section-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Open Referral Hub</div>
+              <div class="step-desc">Access via Partner Portal (Order Confirmation or Serviceability Check) or Hub (Customer 360 &gt; Mobile block). Customer address and details auto-populate.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Select Referral Type</div>
+              <div class="step-desc"><strong>For call agents, <strong>Warm Transfer</strong> should be encouraged. Only use <strong>Callback</strong> if customer specifically requests it (Callback Date &amp; Time required). For chat agents, do not select a live-transfer path; document the referral and provide the correct Verizon link/number.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Select Product(s) of Interest</div>
+              <div class="step-desc">Mobile always shows as an option. FiOS shows only if customer is out of Frontier footprint and FiOS is available. Select all applicable products.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Complete Customer Contact Information</div>
+              <div class="step-desc">Fill all required fields (*). Confirm customer provides verbal consent to share info with Verizon for sales follow-up.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <div class="step-content">
+              <div class="step-title">Submit Referral</div>
+              <div class="step-desc">Once all required fields are complete and no errors remain, click Submit Referral. Referral is tracked in My Referrals tab (last 45 days).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">📊 Referral Status Types</div></div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div>
+            <ul class="check-list">
+              <li><span class="status-badge s-blue">New</span> <span style="margin-left:8px;font-size:13px;">Referral was submitted</span></li>
+              <li><span class="status-badge s-blue">Received</span> <span style="margin-left:8px;font-size:13px;">Referral received by Verizon</span></li>
+              <li><span class="status-badge s-orange">In Progress</span> <span style="margin-left:8px;font-size:13px;">Verizon has attempted customer contact</span></li>
+              <li><span class="status-badge s-green">Completed</span> <span style="margin-left:8px;font-size:13px;">Sale completed; referral closed</span></li>
+            </ul>
+          </div>
+          <div>
+            <ul class="check-list">
+              <li><span class="status-badge s-red">Not Sold</span> <span style="margin-left:8px;font-size:13px;">No customer response; referral closed</span></li>
+              <li><span class="status-badge s-red">No Sale</span> <span style="margin-left:8px;font-size:13px;">Customer declined</span></li>
+              <li><span class="status-badge s-red">Invalid</span> <span style="margin-left:8px;font-size:13px;">Customer not found</span></li>
+              <li><span class="status-badge s-red">Not Eligible</span> <span style="margin-left:8px;font-size:13px;">Referral not eligible for commission</span></li>
+              <li><span class="status-badge s-red">Rejected</span> <span style="margin-left:8px;font-size:13px;">Duplicate referral or order already exists</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">🔀 Channel-Specific Actions</div></div>
+      <div class="section-body">
+        <div class="action-block action-call call-only">
+          <div class="action-label label-call">📞 Call Agents — Warm Transfer Process</div>
+          <p><strong>Always attempt a warm transfer.</strong> Stay on the line with the customer until the referral is submitted. Only use callback if the customer declines the warm transfer.</p>
+          <ul style="margin-top:8px;">
+            <li>Complete Referral Hub form first</li>
+            <li>Then warm-transfer to Verizon</li>
+            <li>Remain on call until Verizon connects</li>
+          </ul>
+        </div>
+        <div class="action-block action-chat chat-only">
+          <div class="action-label label-chat">💬 Chat Agents — No Warm Transfers</div>
+          <p>Chat cannot perform warm or cold transfers to Verizon. Instead:</p>
+          <ul style="margin-top:8px;">
+            <li>Complete the Referral Hub form when the customer agrees and consent is captured</li>
+            <li>Provide the customer with the appropriate Verizon contact number</li>
+            <li>Mobile Sales: <strong>(800) 256-4646</strong></li>
+            <li>Mobile Customer Service: <strong>(800) 922-0204</strong></li>
+            <li>Fios Home Internet: <strong>(800) 837-4966</strong></li>
+            <li>Small Business: <strong>(800) 368-9441</strong></li>
+          </ul>
+        </div>
+        <div class="action-block action-both">
+          <div class="action-label label-both">⚡ DNC List — All Channels</div>
+          <p>If customer is on the Do Not Call (DNC) list, the Referral Hub will show a 300 Error. Advise the customer to call Verizon directly to place an order. Provide the appropriate Verizon number from the list above.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">💬 Warm Transfer Talking Points</div></div>
+      <div class="section-body">
+        <div class="talking-point">I completely understand wanting to call back on your own time. This honestly only takes a couple minutes, and since it's a limited-time offer, I'd hate for you to miss out.</div>
+        <div class="talking-point">What I can do is grab a few quick details from you and run them by the specialist before I bring them in. That way, when they hop on the line, they already know what's going on. It'll actually be quicker than calling back later and having to repeat yourself or start all over again, and it makes sure you don't miss out on the best offer available.</div>
+        <div class="talking-point">Since we're already connected, it's usually just easier to take care of it now rather than having you call back and go through everything again.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK REFERENCE ==================== -->
+  <div class="tab-panel" id="panel-quickref">
+    <div class="page-title">Quick Reference</div>
+    <div class="page-desc">Key numbers, codes, and fast-access information for daily use.</div>
+
+    <div class="section" style="margin-bottom:20px;">
+      <div class="section-header"><div class="section-title">📞 Verizon Contact Numbers</div></div>
+      <div class="section-body">
+        <div class="quick-ref">
+          <div class="ref-card">
+            <div class="ref-title">Mobile Sales</div>
+            <div class="ref-value">(800) 256-4646</div>
+            <div class="ref-note">For referrals &amp; new mobile customers</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-title">Mobile Customer Service</div>
+            <div class="ref-value">(800) 922-0204</div>
+            <div class="ref-note">Existing Verizon mobile customers</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-title">Fios Home Internet</div>
+            <div class="ref-value">(800) 837-4966</div>
+            <div class="ref-note">FiOS internet inquiries</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-title">Small Business</div>
+            <div class="ref-value">(800) 368-9441</div>
+            <div class="ref-note">SMB referrals &amp; inquiries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="margin-bottom:20px;">
+      <div class="section-header"><div class="section-title">💻 System Codes</div></div>
+      <div class="section-body">
+        <div class="quick-ref">
+          <div class="ref-card">
+            <div class="ref-title">M&amp;H Discount — S&amp;E</div>
+            <div class="ref-value">MNHDC</div>
+            <div class="ref-note">Mobile + Home Discount</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-title">Verizon Forward — S&amp;E</div>
+            <div class="ref-value">VZFWD</div>
+            <div class="ref-note">Applied systematically only</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-title">Verizon Forward — Charge</div>
+            <div class="ref-value">VZF</div>
+            <div class="ref-note">Applied systematically only</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-title">Auto Pay Discount</div>
+            <div class="ref-value">AUTOP</div>
+            <div class="ref-note">–$10/month</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="section">
+        <div class="section-header"><div class="section-title">⚡ Offer Quick Comparison</div></div>
+        <div class="section-body">
+          <table class="price-table">
+            <thead>
+              <tr><th>Program</th><th>Discount</th><th>Requires VZ Mobile?</th><th>Income-Based?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>6 Months On Us</strong></td><td>$0 or reduced rate for 6 mo.</td><td>✅ Yes (postpaid)</td><td>❌ No</td></tr>
+              <tr><td><strong>M&amp;H Discount</strong></td><td>–$15/mo</td><td>✅ Yes</td><td>❌ No</td></tr>
+              <tr><td><strong>Verizon Forward</strong></td><td>Up to –$30/mo</td><td>❌ No</td><td>✅ Yes</td></tr>
+            </tbody>
+          </table>
+          <div class="note note-info" style="margin-top:12px;">
+            <span class="note-icon">💡</span>
+            <div>6 Months On Us and M&amp;H Discount <strong>stack</strong> when eligibility is met. Do not stack with other discounts, income programs, save offers, or promotions unless the source specifically confirms it is allowed. Verizon Forward is separate and must be validated before positioning.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><div class="section-title">🗂️ Key Hub Navigation</div></div>
+        <div class="section-body">
+          <ul class="check-list">
+            <li><span class="check-icon check-yes">→</span>Send M&amp;H enrollment link: <strong>Add Task &gt; Inquire &gt; FAQ Repository &gt; VZ Residential M&amp;H Discount</strong></li>
+            <li><span class="check-icon check-yes">→</span>Send VZ Forward link: <strong>Add Task &gt; Low Income Programs &gt; Verizon Forward</strong></li>
+            <li><span class="check-icon check-yes">→</span>Open Referral Hub: <strong>Customer 360 &gt; Mobile block &gt; Submit Mobile Referral</strong></li>
+            <li><span class="check-icon check-yes">→</span>Validate VZ Forward enrollment: <strong>iHELP chat</strong></li>
+            <li><span class="check-icon check-yes">→</span>Check M&amp;H status: <strong>Customer 360 &gt; Account tab &gt; MOBILE Tile</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-title">⚠️ Critical Reminders</div></div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="action-block action-warn">
+            <div class="action-label label-warn">⚠️ 6 Months On Us</div>
+            <ul>
+              <li>Last day of sale: April 22, 2026</li>
+              <li>Does NOT appear in ordering system</li>
+              <li>M&amp;H discount must be enrolled/linked — no auto-apply</li>
+              <li>Credits end if customer disconnects early</li>
+            </ul>
+          </div>
+          <div class="action-block action-warn">
+            <div class="action-label label-warn">⚠️ M&amp;H Discount</div>
+            <ul>
+              <li>Do NOT issue manual credits — typically takes 1–2 billing cycles</li>
+              <li>Fiber Internet must be ACTIVE before linking</li>
+              <li>One VZ Mobile account = one Frontier account only</li>
+              <li>Business accounts do NOT qualify</li>
+            </ul>
+          </div>
+          <div class="action-block action-warn">
+            <div class="action-label label-warn">⚠️ Verizon Forward</div>
+            <ul>
+              <li>Not available in CA or NY (current phase)</li>
+              <li>Fiber must be installed before discount applies</li>
+              <li>Codes VZFWD/VZF are system-applied only</li>
+              <li>Always validate via iHELP before applying</li>
+            </ul>
+          </div>
+          <div class="action-block action-warn">
+            <div class="action-label label-warn">⚠️ Referrals</div>
+            <ul>
+              <li>Referral ≠ commission — sale must complete</li>
+              <li>Always attempt warm transfer for call agents only</li>
+              <li>Chat agents: use Referral Hub + provide VZ number/link; no warm/cold transfer</li>
+              <li>DNC list = 300 Error; advise customer to call VZ directly</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setMode(mode) {
+    document.body.className = 'mode-' + mode;
+    ['call','chat','both'].forEach(m => {
+      document.getElementById('btn-' + m).className = 'toggle-btn';
+    });
+    const btn = document.getElementById('btn-' + mode);
+    if (mode === 'call') btn.classList.add('active-call');
+    else if (mode === 'chat') btn.classList.add('active-chat');
+    else btn.classList.add('active-both');
+  }
+</script>
+</body>
+</html>
